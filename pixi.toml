@@ -1,0 +1,46 @@
+
+[workspace]
+authors = ["Logan Lang <logan.lang@xtechlabs.com>"]
+channels = [
+  "https://prefix.dev/conda-forge",
+  "https://conda.anaconda.org/conda-forge",
+]
+description = "Sandbox for sam3"
+name = "SAM3_Sandbox"
+platforms = ["linux-64", "win-64"]
+preview = ["pixi-build"]
+version = "0.1.0"
+
+[system-requirements]
+cuda= "12.9"
+
+[dependencies]
+gcc = "*"
+ninja = "*"
+cuda-toolkit = "*"
+python-dotenv = "*"
+python = "==3.12"
+gdown= "*"
+pytorch-gpu = "==2.8"
+torchvision = "*"
+cuda-version = "==12.9"
+hatchling = "*"
+hatch-vcs = "*"
+
+# [activation.env]
+# # RTX 5060 Ti is Blackwell (sm_120) - use PTX for forward compat
+# TORCH_CUDA_ARCH_LIST = "8.9+PTX"
+
+[pypi-options]
+no-build-isolation = true
+
+[pypi-dependencies]
+detectron2 = {git = "https://github.com/facebookresearch/detectron2.git"}
+mmcv = "*"
+svgpathtools = "*"
+munch = "*"
+tensorboard = "*"
+tensorboardx = "*"
+
+sympoint = {path = "."}
+

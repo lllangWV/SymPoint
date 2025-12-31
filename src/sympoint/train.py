@@ -12,12 +12,12 @@ import os.path as osp
 import shutil
 import time
 
-from svgnet.data import build_dataloader, build_dataset
-from svgnet.model.svgnet import SVGNet as svgnet
-from svgnet.model.criterion import SetCriterion
-from svgnet.model.matcher import HungarianMatcher
-from svgnet.evaluation import PointWiseEval,InstanceEval
-from svgnet.util import (
+from sympoint.svgnet.data import build_dataloader, build_dataset
+from sympoint.svgnet.model.svgnet import SVGNet as svgnet
+from sympoint.svgnet.model.criterion import SetCriterion
+from sympoint.svgnet.model.matcher import HungarianMatcher
+from sympoint.svgnet.evaluation import PointWiseEval,InstanceEval
+from sympoint.svgnet.util import (
     AverageMeter,
     SummaryWriter,
     build_optimizer,

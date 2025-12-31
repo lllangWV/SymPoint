@@ -11,10 +11,10 @@ import os
 import os.path as osp
 import time
 from functools import partial
-from svgnet.data import build_dataloader, build_dataset
-from svgnet.evaluation import PointWiseEval,InstanceEval
-from svgnet.model.svgnet import SVGNet as svgnet
-from svgnet.util  import get_root_logger, init_dist, load_checkpoint
+from sympoint.svgnet.data import build_dataloader, build_dataset
+from sympoint.svgnet.evaluation import PointWiseEval,InstanceEval
+from sympoint.svgnet.model.svgnet import SVGNet as svgnet
+from sympoint.svgnet.util  import get_root_logger, init_dist, load_checkpoint
 
 
 def get_args():

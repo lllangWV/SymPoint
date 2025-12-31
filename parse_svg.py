@@ -5,11 +5,12 @@ import xml.etree.ElementTree as ET
 from svgpathtools import parse_path
 from collections import defaultdict
 import numpy as np
-#from sklearn.metrics.pairwise import euclidean_distances
+from multiprocessing import Pool
+from tqdm import tqdm
 
 LABEL_NUM = 35
 COMMANDS = ['Line', 'Arc','circle', 'ellipse']
-import mmcv, argparse
+import argparse
 
 def parse_args():
     '''
@@ -178,7 +179,8 @@ if __name__=="__main__":
     inputs = []
     for svg_path in svg_paths: inputs.append([svg_path, save_dir])
 
-    mmcv.track_parallel_progress(process,inputs,64)
+    with Pool(64) as pool:
+        list(tqdm(pool.imap(process, inputs), total=len(inputs)))
 
 
     
